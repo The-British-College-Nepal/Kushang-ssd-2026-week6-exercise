@@ -30,6 +30,9 @@ public class NameManager {
      */
     public void addName(String name) {
         // TODO (Issue #1): Add the name to the 'names' list (ignore null values)
+        if(name != null){
+            names.add(name);
+        }
     }
 
     /**
@@ -47,6 +50,9 @@ public class NameManager {
     public void printNames() {
         System.out.println("\nNames List is as follows : \n--------------------------\n");
         // TODO (Issue #1): Iterate over 'names' and print each name to System.out
+        for(String name : names){
+            System.out.println(name);
+        }
     }
 
     /**
@@ -56,5 +62,14 @@ public class NameManager {
     public void removeLongNames() {
         // TODO (Issue #1): Obtain an Iterator<String> from 'names' and safely remove
         // any name with name.length() > 15 using iter.remove()
+        Iterator<String> iter = names.iterator();
+
+        while (iter.hasNext()) {
+            String name = iter.next();
+
+            if (name.length() > 15) {
+                iter.remove();
+            }
+        }
     }
 }
