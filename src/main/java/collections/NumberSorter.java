@@ -22,14 +22,31 @@ public class NumberSorter {
      */
     public void sort(int[] numbers, boolean ascending) {
         // TODO (Issue #2):
+        Stack<Integer> srcStack = new Stack<>();
+        Stack<Integer> destStack = new Stack<>();
         // 1. Push all elements of 'numbers' onto srcStack.
+        for(int number : numbers){
+            srcStack.push(number);
+        }
         // 2. While srcStack is not empty:
-        //    - Pop 'next' from srcStack.
-        //    - While destStack is not empty and its top element is out of order
-        //      (destStack.peek() > next for ascending, or destStack.peek() < next for descending),
-        //      pop from destStack and push back onto srcStack.
-        //    - Push 'next' onto destStack.
+        while(!srcStack.isEmpty()){
+            //    - Pop 'next' from srcStack.
+            int next = srcStack.pop();
+            //    - While destStack is not empty and its top element is out of order
+            while(!destStack.isEmpty()&&(ascending? destStack.peek()<next:destStack.peek()>next)){
+                srcStack.push(destStack.pop());
+            }
+            //      (destStack.peek() > next for ascending, or destStack.peek() < next for descending),
+            //      pop from destStack and push back onto srcStack.
+            //    - Push 'next' onto destStack.
+            destStack.push(next);
+        }
         // 3. Print "Sorted: " followed by each number in destStack separated by spaces, then newline.
-        System.out.println("Sorted: ");
+        System.out.print("Sorted: ");
+        while (!destStack.isEmpty()) {
+            System.out.print(destStack.pop() + " ");
+        }
+
+        System.out.println();
     }
 }
